@@ -135,7 +135,10 @@ String updatePassthroughOptions({
       () => <String, Object?>{},
     );
     if (customRules is List) {
-      customRules = Map.fromEntries(customRules.map((e) => MapEntry(e, true)));
+      // prevent auto typed map (`Map<dynamic, bool>.fromEntries(Iterable<MapEntry<dynamic, bool>> entries)`)
+      customRules = Map<dynamic, dynamic>.fromEntries(
+        customRules.map((e) => MapEntry(e, true)),
+      );
       customLinter['rules'] = customRules;
     }
     if (customRules is Map) {
