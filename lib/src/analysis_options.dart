@@ -143,6 +143,9 @@ String updatePassthroughOptions({
         if (appliedCustomRules.contains(e.key)) {
           continue;
         }
+        if (e.value is! bool) {
+          continue; // ignore
+        }
         customRules[e.key] = e.value;
       }
     }
