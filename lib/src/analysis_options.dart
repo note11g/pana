@@ -143,6 +143,12 @@ String updatePassthroughOptions({
         if (appliedCustomRules.contains(e.key)) {
           continue;
         }
+        if (e.value is! bool) {
+          throw FormatException(
+            'Expected `linter.rules` value `${e.key}` to be a bool, '
+            'but got `${e.value.runtimeType}` (raw value: ${e.value}).',
+          );
+        }
         customRules[e.key] = e.value;
       }
     }
